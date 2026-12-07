@@ -60,6 +60,7 @@ final class RankedNhPanel extends PluginPanel
     private final JLabel serverNotice=label("",11,new Color(231,174,136));
     private boolean localServer;
     private final JPasswordField key=new JPasswordField();
+    private final JButton discord;
     private final JCheckBox consent=new JCheckBox("Share match observations");
     private final JPanel catalogOptions=column();
     private final JCheckBox catalogFilter=new JCheckBox("Allowed & missing only",true){
@@ -132,9 +133,14 @@ final class RankedNhPanel extends PluginPanel
         setupHop=button("Open world switcher",true,()->actions.setupHop(region.selected()));matchActions.add(setupHop);
         add(matchCard);gap(16);
 
-        access.add(label("Pilot access key",12,TEXT));access.add(Box.createVerticalStrut(8));
-        key.setMaximumSize(new Dimension(Integer.MAX_VALUE,34));key.setBackground(SURFACE);key.setForeground(TEXT);key.setCaretColor(TEXT);
-        key.getAccessibleContext().setAccessibleName("Pilot access key");access.add(key);access.add(Box.createVerticalStrut(8));
+        access.add(label("Connect your character",14,TEXT));access.add(Box.createVerticalStrut(8));
+        JLabel signup=label("",11,MUTED);
+        copy(signup,"1. Join Discord and run:\n/nh register name:YourName\nUse your RuneScape name. New names register instantly.");access.add(signup);
+        access.add(button("Join Discord",false,actions::joinDiscord));access.add(Box.createVerticalStrut(12));
+        access.add(label("2. Paste your private key",12,TEXT));access.add(Box.createVerticalStrut(8));
+        key.setMaximumSize(new Dimension(Integer.MAX_VALUE,34));key.setBackground(SURFACE);key.setForeground(TEXT);key.setCaretColor(TEXT);key.setAlignmentX(LEFT_ALIGNMENT);
+        key.getAccessibleContext().setAccessibleName("NH access key");access.add(key);access.add(Box.createVerticalStrut(8));
+        JLabel connectHelp=label("",11,MUTED);copy(connectHelp,"3. Tick the box, then Connect.");access.add(connectHelp);access.add(Box.createVerticalStrut(4));
         consent.setOpaque(false);consent.setForeground(MUTED);consent.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,10));consent.setAlignmentX(LEFT_ALIGNMENT);
         consent.setToolTipText("Only your enrolled duel: participants, result, world, timing and damage. No chat or credentials.");
         access.add(consent);connect=button("Connect",true,()->{if(consent.isSelected()){actions.connect(key.getPassword());key.setText("");}});
@@ -157,7 +163,7 @@ final class RankedNhPanel extends PluginPanel
         add(utilities);utilities.add(button("Leaderboard ↗",false,actions::leaderboard));
         historyToggle=button("Match history",false,this::toggleHistory);utilities.add(historyToggle);
         historyPanel=new MatchHistoryPanel(this::historyClosed,actions::history);utilities.add(historyPanel);
-        JButton discord=button("Join Discord",false,actions::joinDiscord);
+        discord=button("Join Discord",false,actions::joinDiscord);
         discord.setIcon(new ImageIcon(ImageUtil.resizeImage(ImageUtil.loadImageResource(RankedNhPanel.class,"discord.png"),16,16)));
         discord.setIconTextGap(8);discord.setToolTipText("Open the Ranked NH Discord in your browser");utilities.add(discord);
         previewToggle=button("Preview ranks",false,()->{rankPreviews.setVisible(!rankPreviews.isVisible());finish();});utilities.add(previewToggle);
@@ -282,6 +288,7 @@ final class RankedNhPanel extends PluginPanel
                 "Daily limit for this opponent. This match is unrated.":"Unrated match. Placement progress stays unchanged."):"";
         renderRatingAvailability(connected && !preview?s.rated:null);
         access.setVisible(!connected && !preview);
+        discord.setVisible(connected);
         boolean choosingRegion=connected && !preview && !s.queued && (s.match==null || !s.match.isOpen());
         regionChoice.setVisible(choosingRegion);queue.setVisible(choosingRegion);leave.setVisible(connected && !preview && s.queued);
         setupHop.setVisible(choosingRegion && kitRequired && onboardingStep==ArenaOnboarding.Step.HOP);

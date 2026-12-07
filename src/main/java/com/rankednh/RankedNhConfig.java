@@ -9,7 +9,7 @@ import net.runelite.client.config.Notification;
 @ConfigGroup("rankednh")
 public interface RankedNhConfig extends Config
 {
-    @ConfigItem(keyName = "serviceUrl", name = "Service URL", description = "Your operator's HTTPS service, or localhost for development. Changing it disconnects your session.")
+    @ConfigItem(keyName = "serviceUrl", name = "Service URL", description = "The official server is selected automatically. Leave this unchanged unless your operator provides another HTTPS address. Changing it disconnects your session.")
     default String serviceUrl() { return "https://ranked-nh-api.onrender.com"; }
 
     @ConfigItem(keyName="showMatchReport", name="Show match report", description="Show your series result, rating change and progress after a match.", position=1)
