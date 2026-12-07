@@ -17,7 +17,7 @@
   {"name":"wrong build", "matches":false, "fields":{"build":1}},
   {"name":"wrong spellbook", "matches":false, "fields":{"spellbook":0}},
   {"name":"different rune selection", "matches":false, "fields":{"runePouch":1}},
-  {"name":"unsupported revision", "matches":false, "fields":{"revision":242}},
+  {"name":"new game revision with unchanged kit", "matches":true, "fields":{"revision":242}},
   {"name":"omit DFS", "matches":true, "edits":[{"slot":32, "itemId":-1, "quantity":0}]},
   {"name":"replace DFS with Elysian", "matches":false, "edits":[{"slot":32, "itemId":12817, "quantity":1}]},
   {"name":"extra approved weapon in omitted shield slot", "matches":false, "edits":[{"slot":32, "itemId":27690, "quantity":1}]},

@@ -31,7 +31,7 @@ final class ArenaOnboarding {
         if(!accountMatches || key==null || fighting){correctSince=-1;return;}
         // A duel editor can also change the saved loadout. Invalidate future queue entry,
         // while the active match keeps its normal cancel, review and forfeit controls.
-        if(arena && setup!=null && setup.kit!=null && setup.kit.complete() && !reference.matches(setup.kit)){
+        if(arena && setup!=null && (setup.kit==null || !reference.matches(setup.kit))){
             ready=false;correctSince=-1;verified.forget(key);
         }
         if(supplies && maxMed && arena){

@@ -25,7 +25,7 @@ final class RankMenuIcons {
     final PlayerRankCache cache=new PlayerRankCache();
     @Inject RankMenuIcons(Client client,ChatIconManager icons){this.client=client;this.icons=icons;}
     void decorate(MenuEntry[] entries,Models.Status status){
-        if(status==null || client.getRevision()!=ArenaSetup.REVISION || client.getGameState()!=GameState.LOGGED_IN || !client.getWorldType().contains(WorldType.PVP_ARENA))return;
+        if(status==null || client.getGameState()!=GameState.LOGGED_IN || !client.getWorldType().contains(WorldType.PVP_ARENA))return;
         Set<Integer> ownIcons=new HashSet<>();
         for(int id:registered.values()){int index=icons.chatIconIndex(id);if(index>=0)ownIcons.add(index);}
         for(MenuEntry entry:entries){
@@ -54,7 +54,7 @@ final class RankMenuIcons {
         while(matcher.find()){
             int icon;
             try{icon=Integer.parseInt(matcher.group(1));}catch(NumberFormatException invalid){continue;}
-            // Verified revision-241 mod_icons atlas: Arena swords run from bronze (44) to dragon (50).
+            // Arena mod_icons atlas: Arena swords run from bronze (44) to dragon (50).
             if(icon>=44 && icon<=50 || ownIcons.contains(icon)){
                 matcher.appendReplacement(out,inserted?"":"<img="+index+"> ");inserted=true;
             }

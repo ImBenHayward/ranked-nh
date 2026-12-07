@@ -17,7 +17,7 @@ final class ArenaSetup
     // Revision 241 scripts 6202/6335: build 0 = Max/Med; progress <=1 = build selection.
     // Scripts 6321/6322/6311: A-kit slot selectors -> enum 4390; stackables receive 5,000.
     // Script 6325 maps configured spellbooks through enum 4389. Opponent container = 207.
-    static final int REVISION=241,DUEL=757,SUPPLIES=758;
+    static final int DUEL=757,SUPPLIES=758;
     private static final int[] INVENTORY_BITS={14032,14033,14034,14036,14037,14038,14040,14041,14042,
         14044,14045,14046,14047,14048,14049,14050,14051,14052,14053,14054,14055,14056,14057,14058,14059,14060,14061,14062};
     enum Target { NONE, MAX_MED_TAB, STATS_TAB, BUILD_CONFIRM, OPPONENT_TAB, KIT_CONFIRM }
@@ -54,9 +54,9 @@ final class ArenaSetup
         if(!duel || !wasDuel)confirmed=null;
         wasDuel=duel;
         if(!duel && !supplies || fighting)return null;
-        if(client.getRevision()!=REVISION)return new View("Setup check unavailable","The Arena interface has changed.","Check Max/Med and both kits manually. Default kit not verified.",true,null);
         try{
-            int build=client.getVarbitValue(14024),progress=client.getVarbitValue(14028);
+            ArenaData.requireReference(client,defaultKit.kit());
+            int build=ArenaData.bit(client,14024),progress=ArenaData.bit(client,14028);
             ArenaKit own=ownKit(client);
             own.runeSelection=runes(client,own.runePouch);
             if(!duel && !visible(client,SUPPLIES,9))return new View("Open Max/Med kit","Select the Max/Med kit tab to check your items.","Choose the duel build after challenging.",false,own).guide(Target.MAX_MED_TAB);
@@ -67,13 +67,16 @@ final class ArenaSetup
             }
             ArenaKit opponent=duel && progress>=2 && visible(client,DUEL,120)?opponentKit(client,build):null;
             if(opponent!=null)opponent.runeSelection=runes(client,opponent.runePouch);
-            boolean accepted=duel && client.getVarbitValue(14029)==1;
+            boolean accepted=duel && ArenaData.bit(client,14029)==1;
             if(!accepted)confirmed=null;
-            View result=describe(duel,progress,build,client.getVarbitValue(14026)==1,accepted,own,opponent,confirmed);
+            View result=describe(duel,progress,build,ArenaData.bit(client,14026)==1,accepted,own,opponent,confirmed);
             if(duel && progress>=2)result=withGameCheck(result,widgetText(client,DUEL,55)+" "+widgetText(client,DUEL,142)+" "+widgetText(client,DUEL,145));
             // The supplies editor has no opponent to compare. Our own-kit rules determine readiness.
             if(accepted && confirmed==null && own.complete())confirmed=own;
             return result;
+        }catch(ArenaData.Unavailable unavailable){
+            confirmed=null;
+            return new View("Setup check unavailable",unavailable.getMessage(),"Reopen Supplies. If this persists, the plugin needs an update.",true,null);
         }catch(RuntimeException unavailable){
             confirmed=null;
             return new View("Reading Arena setup","Waiting for the kit data…","Default kit not verified. Check the game's setup before confirming.",true,null);
@@ -83,8 +86,6 @@ final class ArenaSetup
         if(duel && build!=0)return new View("Choose Max/Med","Select Max/Med in Stats.","Confirm the build together.",true,own).guide(Target.STATS_TAB);
         if(duel && progress<=1)return new View("Confirm build",acceptedBuild?"Waiting for your opponent.":"Max/Med selected. Confirm in-game.","Next: check both kits against the default.",false,own).guide(acceptedBuild?Target.NONE:Target.BUILD_CONFIRM);
         if(own==null || !own.complete())return new View("Reading kit","Open your Max/Med kit.","Waiting for the configured supplies.",true,null).guide(Target.MAX_MED_TAB);
-        if(own.revision!=REVISION || opponent!=null && opponent.revision!=REVISION)
-            return new View("Setup check unavailable","The game version differs from the default reference.","Update the plugin before fighting.",true,own);
         boolean yours=defaultKit.matches(own),theirs=defaultKit.matches(opponent);
         if(!yours || opponent!=null && opponent.complete() && !theirs){
             String heading=!yours?(opponent!=null && opponent.complete() && !theirs?"Fix both kits":"Fix your kit"):"Opponent needs to fix their kit";
@@ -123,16 +124,16 @@ final class ArenaSetup
         Widget w=client.getWidget(group,child);return w==null || w.isHidden() || w.getText()==null?"":net.runelite.client.util.Text.removeTags(w.getText());
     }
     static ArenaKit ownKit(Client client){
-        EnumComposition items=client.getEnum(4390),spellbooks=client.getEnum(4389);
+        EnumComposition items=ArenaData.integerEnum(client,4390),spellbooks=ArenaData.integerEnum(client,4389);
         List<ArenaKit.Slot> equipment=new ArrayList<>(),inventory=new ArrayList<>();
-        for(int i=0;i<11;i++)equipment.add(configuredSlot(client,items,client.getVarbitValue(14063+i)));
-        for(int bit:INVENTORY_BITS)inventory.add(configuredSlot(client,items,client.getVarbitValue(bit)));
-        return new ArenaKit(client.getRevision(),0,spellbooks.getIntValue(client.getVarbitValue(14035)),client.getVarpValue(3534),equipment,inventory);
+        for(int i=0;i<11;i++)equipment.add(configuredSlot(client,items,ArenaData.bit(client,14063+i)));
+        for(int bit:INVENTORY_BITS)inventory.add(configuredSlot(client,items,ArenaData.bit(client,bit)));
+        return new ArenaKit(client.getRevision(),0,ArenaData.enumValue(spellbooks,ArenaData.bit(client,14035)),ArenaData.varp(client,3534),equipment,inventory);
     }
     private static ArenaKit.Slot configuredSlot(Client client,EnumComposition items,int selector){
-        int id=items.getIntValue(selector);
+        int id=ArenaData.enumValue(items,selector);
         if(id<=0)return new ArenaKit.Slot(-1,0,"Empty");
-        ItemComposition item=client.getItemDefinition(id);
+        ItemComposition item=ArenaData.item(client,id);
         return new ArenaKit.Slot(id,item.isStackable()?5000:1,item.getName());
     }
     private static ArenaKit opponentKit(Client client,int build){
@@ -143,7 +144,7 @@ final class ArenaSetup
             List<ArenaKit.Slot> equipment=new ArrayList<>(),inventory=new ArrayList<>();
             for(int slot:ArenaKit.EQUIPMENT_SLOTS)equipment.add(containerSlot(client,container,slot));
             for(int i=0;i<28;i++)inventory.add(containerSlot(client,container,14+i));
-            return new ArenaKit(client.getRevision(),build,client.getVarbitValue(14031),client.getVarpValue(3533),equipment,inventory);
+            return new ArenaKit(client.getRevision(),build,ArenaData.bit(client,14031),ArenaData.varp(client,3533),equipment,inventory);
         }
         // Widget data is a fallback while the full transmitted container is unavailable.
         Widget inventoryWidget=client.getWidget(DUEL,140);
@@ -161,13 +162,13 @@ final class ArenaSetup
             // Empty widgets can be loading placeholders. A genuinely empty opponent kit is
             // allowed, but it needs the full transmitted container above as evidence.
             if(complete && (worn.stream().anyMatch(s->s.itemId>0) || bag.stream().anyMatch(s->s.itemId>0)))
-                return new ArenaKit(client.getRevision(),build,client.getVarbitValue(14031),client.getVarpValue(3533),worn,bag);
+                return new ArenaKit(client.getRevision(),build,ArenaData.bit(client,14031),ArenaData.varp(client,3533),worn,bag);
         }
         return null;
     }
     private static ArenaKit.Slot widgetSlot(Client client,Widget widget){
         int id=widget.getItemId();return id<=0?new ArenaKit.Slot(-1,0,"Empty"):
-            new ArenaKit.Slot(id,widget.getItemQuantity(),client.getItemDefinition(id).getName());
+            new ArenaKit.Slot(id,widget.getItemQuantity(),ArenaData.item(client,id).getName());
     }
     static String runes(Client client,int mask){
         // Native editor 6424 offers Enable for set bits: the mask records EXCLUDED runes.
@@ -179,6 +180,6 @@ final class ArenaSetup
     private static ArenaKit.Slot containerSlot(Client client,ItemContainer container,int slot){
         Item item=container.getItem(slot);
         return item==null || item.getId()<=0?new ArenaKit.Slot(-1,0,"Empty"):
-            new ArenaKit.Slot(item.getId(),item.getQuantity(),client.getItemDefinition(item.getId()).getName());
+            new ArenaKit.Slot(item.getId(),item.getQuantity(),ArenaData.item(client,item.getId()).getName());
     }
 }

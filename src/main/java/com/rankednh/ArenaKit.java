@@ -36,7 +36,7 @@ final class ArenaKit
     }
     /** Every default item is optional; the reference sets allowed IDs and maximum totals. */
     boolean allowedBy(ArenaKit reference){
-        if(reference==null || !complete() || !reference.complete() || revision!=reference.revision ||
+        if(reference==null || !complete() || !reference.complete() ||
             build!=reference.build || spellbook!=reference.spellbook || runePouch!=reference.runePouch)return false;
         Map<Integer,Integer> limits=reference.itemTotals();
         return itemTotals().entrySet().stream().allMatch(e->e.getValue()<=limits.getOrDefault(e.getKey(),0));
@@ -49,7 +49,6 @@ final class ArenaKit
     List<String> differences(ArenaKit other){
         List<String> out=new ArrayList<>();
         if(other==null || !complete() || !other.complete()){out.add("Kit data unavailable");return out;}
-        if(revision!=other.revision)out.add("Game version changed");
         if(build!=other.build)out.add("Build");
         if(!itemTotals().equals(other.itemTotals()))out.add("Items or quantities");
         if(spellbook!=other.spellbook)out.add("Spellbook");

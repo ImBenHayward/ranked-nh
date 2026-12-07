@@ -46,13 +46,16 @@ public class ArenaOnboardingTest {
         wrong=new ArenaKit(kit.revision,kit.build,kit.spellbook,kit.runePouch+1,kit.equipment,kit.inventory);
         observe(true,true,true,wrong,3000);assertFalse(onboarding.canQueue(SERVICE,status,true));
     }
-    @Test public void missingAndUnsupportedDataCannotUnlockQueue(){
+    @Test public void missingDataAndWrongAccountCannotUnlockQueue(){
         observe(true,true,true,null,0);observe(true,true,true,null,1200);assertFalse(onboarding.canQueue(SERVICE,status,true));
-        ArenaKit future=new ArenaKit(kit.revision+1,kit.build,kit.spellbook,kit.runePouch,kit.equipment,kit.inventory);
-        observe(true,true,true,future,2000);observe(true,true,true,future,3400);assertFalse(onboarding.canQueue(SERVICE,status,true));
         onboarding.observe(SERVICE,status,false,true,false,true,true,view(kit),4000);
         onboarding.observe(SERVICE,status,false,true,false,true,true,view(kit),6000);assertFalse(onboarding.canQueue(SERVICE,status,true));
         onboarding.observe(SERVICE,status,true,true,true,true,true,view(kit),7000);assertFalse(onboarding.canQueue(SERVICE,status,true));
+    }
+    @Test public void unchangedDataOnNewRevisionUnlocksButLostDataRevokesSavedCheck(){
+        ArenaKit future=new ArenaKit(999,kit.build,kit.spellbook,kit.runePouch,kit.equipment,kit.inventory);
+        observe(true,true,true,future,0);observe(true,true,true,future,1200);assertTrue(onboarding.canQueue(SERVICE,status,true));
+        observe(true,false,false,null,1800);assertFalse(onboarding.canQueue(SERVICE,status,true));assertEquals("",saved.get());
     }
     @Test public void disconnectResetsTheStableReadAndDuelEditsRequireAnotherSuppliesCheck(){
         observe(true,true,true,kit,0);onboarding.interrupt();observe(true,true,true,kit,3000);

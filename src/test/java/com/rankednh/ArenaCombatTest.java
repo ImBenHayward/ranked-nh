@@ -13,7 +13,9 @@ public class ArenaCombatTest {
         switch(m.getName()){
             case "getGameState":return loggedIn?GameState.LOGGED_IN:GameState.LOGIN_SCREEN;
             case "getWorldType":return arena?EnumSet.of(WorldType.PVP_ARENA):EnumSet.noneOf(WorldType.class);
-            case "getRevision":return 241;
+            case "getRevision":throw new AssertionError("Combat must not depend on game revision");
+            case "getVarps":return new int[4000];
+            case "getVarbit":return (VarbitComposition)Proxy.newProxyInstance(VarbitComposition.class.getClassLoader(),new Class<?>[]{VarbitComposition.class},(vp,vm,va)->vm.getName().equals("getIndex")?3500:0);
             case "getVarbitValue":return (int)a[0]==14022?area:(int)a[0]==14017?state:timer;
             case "getWidget":return challenge?(net.runelite.api.widgets.Widget)Proxy.newProxyInstance(net.runelite.api.widgets.Widget.class.getClassLoader(),new Class<?>[]{net.runelite.api.widgets.Widget.class},(wp,wm,wa)->false):null;
             default:throw new AssertionError(m.getName());

@@ -15,7 +15,7 @@ final class DefaultArenaKit {
     private static Reference load(Gson gson){
         try(InputStreamReader reader=new InputStreamReader(DefaultArenaKit.class.getResourceAsStream("default-max-med.json"),StandardCharsets.UTF_8)){
             Reference reference=gson.fromJson(reader,Reference.class);
-            if(reference.id==null || reference.kit==null || !reference.kit.complete() || reference.kit.revision!=ArenaSetup.REVISION)
+            if(reference.id==null || reference.kit==null || !reference.kit.complete())
                 throw new IllegalStateException("Invalid Arena reference");
             return reference;
         }catch(java.io.IOException error){throw new IllegalStateException("Cannot read Arena reference",error);}

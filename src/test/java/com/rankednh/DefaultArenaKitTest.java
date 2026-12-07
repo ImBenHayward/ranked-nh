@@ -35,7 +35,7 @@ public class DefaultArenaKitTest {
         assertFalse(TestArenaKit.DEFAULT.matches(new ArenaKit(241,0,1,0,kit.equipment,inventory)));
         assertFalse(TestArenaKit.DEFAULT.matches(new ArenaKit(241,0,0,0,kit.equipment,kit.inventory)));
         assertFalse(TestArenaKit.DEFAULT.matches(new ArenaKit(241,0,1,1,kit.equipment,kit.inventory)));
-        assertFalse(TestArenaKit.DEFAULT.matches(new ArenaKit(242,0,1,0,kit.equipment,kit.inventory)));
+        assertTrue(TestArenaKit.DEFAULT.matches(new ArenaKit(242,0,1,0,kit.equipment,kit.inventory)));
         assertFalse(TestArenaKit.DEFAULT.matches(new ArenaKit(241,1,1,0,kit.equipment,kit.inventory)));
     }
     @Test public void roundEvidenceIsOnlyAvailableAfterCheckedBattleEntryAndCannotSurviveANewNonce(){

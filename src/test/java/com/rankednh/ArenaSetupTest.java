@@ -68,15 +68,15 @@ public class ArenaSetupTest
         assertEquals("Fix your kit",view.heading);assertEquals("Rune pouch",view.changes.get(0).location);assertTrue(view.warning);
         assertTrue(TestArenaKit.SETUP.describe(true,2,0,true,false,before,after,null).warning);
     }
-    @Test public void missingIncompleteOrDifferentRevisionDataDoesNotMatch(){
+    @Test public void missingOrIncompleteDataDoesNotMatchButRevisionAloneDoesNotMatter(){
         ArenaKit reference=kit(0,1,55);
         assertFalse(reference.differences(null).isEmpty());
         ArenaKit empty=new ArenaKit(241,0,1,55,List.of(),List.of());
         assertFalse(empty.complete());assertEquals(List.of("Kit data unavailable"),reference.differences(empty));
-        assertEquals(List.of("Game version changed"),reference.differences(new ArenaKit(242,0,1,55,reference.equipment,reference.inventory)));
+        assertEquals(List.of(),reference.differences(new ArenaKit(242,0,1,55,reference.equipment,reference.inventory)));
         assertEquals("Reading kit",TestArenaKit.SETUP.describe(true,2,0,true,false,null,reference,null).heading);
         assertEquals("Your kit is ready",TestArenaKit.SETUP.describe(true,2,0,true,false,TestArenaKit.DEFAULT.kit(),empty,null).heading);
         ArenaKit wrongRevision=new ArenaKit(242,0,1,0,TestArenaKit.DEFAULT.kit().equipment,TestArenaKit.DEFAULT.kit().inventory);
-        assertFalse(TestArenaKit.SETUP.describe(true,2,0,true,false,wrongRevision,wrongRevision,null).comparisonKnown);
+        assertTrue(TestArenaKit.SETUP.describe(true,2,0,true,false,wrongRevision,wrongRevision,null).comparisonKnown);
     }
 }

@@ -70,6 +70,7 @@ public class RankedNhPlugin extends Plugin implements RankedNhPanel.Actions
     private final MatchFoundAlert matchAlert=new MatchFoundAlert();
     private final AutoReady autoReady=new AutoReady();
     @Inject private ArenaSetup arenaSetup;
+    @Inject private DefaultArenaKit defaultKit;
     @Inject private ArenaItemCatalog itemCatalog;
     @Inject private ArenaRoundGuard roundGuard;
     private volatile boolean battleArea;
@@ -342,8 +343,13 @@ public class RankedNhPlugin extends Plugin implements RankedNhPanel.Actions
             if(!accountMatches || region==null || !ArenaOnboarding.idle(status) || client.getGameState()!=GameState.LOGGED_IN ||
                 client.getLocalPlayer()==null || !FightRecorder.normalized(client.getLocalPlayer().getName()).equals(FightRecorder.normalized(status.player.rsn)))return;
             updateHandoff();
-            if(!"demo".equals(status.mode) && client.getRevision()!=ArenaSetup.REVISION){
-                problem="The Arena interface has changed. Update Ranked NH before queueing.";refresh();return;
+            if(!"demo".equals(status.mode)){
+                try{
+                    ArenaData.requireReference(client,defaultKit.kit());
+                    if(!defaultKit.matches(ArenaSetup.ownKit(client)))throw new ArenaData.Unavailable("Check your Max/Med kit at the supplies crate before queueing.");
+                }catch(RuntimeException unavailable){
+                    problem="Arena setup could not be verified. Reopen Supplies and check your Max/Med kit.";refresh();return;
+                }
             }
             if(!onboarding.canQueue(baseUrl,status,accountMatches)){
                 problem="Visit the supplies crate and check your Max/Med kit before joining the queue.";refresh();return;

@@ -35,7 +35,7 @@ final class ArenaSuppliesOverlay extends Overlay {
     }
     void update(){
         crate=null;
-        if(plugin.onboardingStep()!=ArenaOnboarding.Step.CRATE || client.getRevision()!=ArenaSetup.REVISION ||
+        if(plugin.onboardingStep()!=ArenaOnboarding.Step.CRATE ||
             client.getGameState()!=GameState.LOGGED_IN || client.getLocalPlayer()==null)return;
         Tile[][] plane=client.getScene().getTiles()[client.getPlane()];int nearest=Integer.MAX_VALUE;
         for(Tile[] row:plane)for(Tile tile:row){

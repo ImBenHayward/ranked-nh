@@ -395,7 +395,7 @@ final class RankedNhPanel extends PluginPanel
     void renderCatalog(ArenaSetup.View view,boolean enabled,String notice){
         catalogFilter.setSelected(enabled);
         catalogFilter.setVisible(view!=null && view.kit!=null && view.kit.complete() &&
-            view.kit.revision==ArenaSetup.REVISION && view.target!=ArenaSetup.Target.STATS_TAB &&
+            view.target!=ArenaSetup.Target.STATS_TAB &&
             view.target!=ArenaSetup.Target.BUILD_CONFIRM && !"Wrong opponent".equals(view.heading));
         copy(catalogNotice,catalogFilter.isVisible() && enabled?notice:"");
         finish();

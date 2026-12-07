@@ -25,7 +25,7 @@ Polling is every 15 seconds for an idle logged-in participant, 30 seconds when l
 
 The sidebar's search timer uses the server's queue timestamp and advances locally. Its Swing animation runs only while visible and stops when the panel is hidden or disposed. It adds no polling requests. Completed matches return to the queue card; their reports remain available through **Show match report** and history.
 
-The native setup/menu reads are limited to the supported game revision. Unsupported revisions disable those checks rather than interpreting unknown values.
+Arena setup checks validate the required item and spellbook enums, selected values, item definitions and setting definitions. A game revision change alone does not disable them. Missing or malformed data keeps setup unverified and explains which data could not be read. Crate guidance uses the loaded scene independently of kit validation.
 
 ## Bundled resources and size
 

@@ -40,7 +40,7 @@ final class ArenaItemCatalog {
     boolean enabled(){return enabled;}
     String notice(){return notice;}
     Widget visibleList(){
-        if(client.getRevision()!=ArenaSetup.REVISION || client.getGameState()!=GameState.LOGGED_IN ||
+        if(client.getGameState()!=GameState.LOGGED_IN ||
             !client.getWorldType().contains(WorldType.PVP_ARENA))return null;
         // Never touch the opponent's catalogue or a different build's editor.
         int id=ArenaSetup.visible(client,ArenaSetup.DUEL,0)?InterfaceID.PvpArenaUnrankedduel._0ITEMS_LIST:
