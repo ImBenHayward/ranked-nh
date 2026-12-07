@@ -5,6 +5,13 @@ import static org.junit.Assert.*;
 
 public class ContractTest
 {
+    @Test public void officialServiceMigratesWithoutARequestToVercel(){
+        assertEquals("https://ranked-nh-api.onrender.com",new RankedNhConfig(){}.serviceUrl());
+        assertEquals("https://ranked-nh-api.onrender.com",RankedNhApi.validateUrl(" https://ranked-nh.vercel.app/ "));
+        assertEquals("https://ranked-nh-api.onrender.com",RankedNhApi.validateUrl("https://RANKED-NH.vercel.app"));
+        for(String custom:new String[]{"https://operator.example","https://ranked-nh.vercel.app/custom","https://ranked-nh.vercel.app:8443","https://ranked-nh.vercel.app.example","http://localhost:8787"})
+            assertEquals(custom,RankedNhApi.validateUrl(custom));
+    }
     @Test public void serviceRequiresHttpsExceptLoopback(){
         assertEquals("https://ranked.example",RankedNhApi.validateUrl("https://ranked.example/"));
         assertEquals("http://127.0.0.1:8787",RankedNhApi.validateUrl("http://127.0.0.1:8787"));

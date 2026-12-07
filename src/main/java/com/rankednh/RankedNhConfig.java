@@ -10,7 +10,7 @@ import net.runelite.client.config.Notification;
 public interface RankedNhConfig extends Config
 {
     @ConfigItem(keyName = "serviceUrl", name = "Service URL", description = "Your operator's HTTPS service, or localhost for development. Changing it disconnects your session.")
-    default String serviceUrl() { return "https://ranked-nh.vercel.app"; }
+    default String serviceUrl() { return "https://ranked-nh-api.onrender.com"; }
 
     @ConfigItem(keyName="showMatchReport", name="Show match report", description="Show your series result, rating change and progress after a match.", position=1)
     default boolean showMatchReport() { return true; }

@@ -14,7 +14,7 @@ Install **Ranked NH** from RuneLite's Plugin Hub and open its sidebar.
 
 You need an NH access key to use matchmaking. Request one for your character in the [Ranked NH Discord](https://discord.gg/3fsrUg6VR). Each key belongs to one RuneScape character and is separate from your game login. Keep it private.
 
-Log into the character registered to your key. Paste the key into the sidebar, read the match-data notice, tick **Share match observations**, then click **Connect**. The server address is already set to `https://ranked-nh.vercel.app`.
+Log into the character registered to your key. Paste the key into the sidebar, read the match-data notice, tick **Share match observations**, then click **Connect**. The server address is already set to `https://ranked-nh-api.onrender.com`.
 
 ## Playing a match
 

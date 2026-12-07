@@ -30,7 +30,12 @@ final class RankedNhApi
             !("https".equals(uri.getScheme()) || (local && "http".equals(uri.getScheme())))) {
             throw new IllegalArgumentException("Use HTTPS, or HTTP on localhost for development.");
         }
-        return uri.toString().replaceAll("/+$", "");
+        String normalized=uri.toString().replaceAll("/+$", "");
+        // Migrate the former official service locally, without a Vercel redirect.
+        // Custom operator endpoints and loopback development addresses stay intact.
+        if ("https://ranked-nh.vercel.app".equalsIgnoreCase(normalized))
+            return "https://ranked-nh-api.onrender.com";
+        return normalized;
     }
     Models.Status call(String base, String token, String path, Object payload) throws IOException {
         return gson.fromJson(request(base,token,path,payload),Models.Status.class);

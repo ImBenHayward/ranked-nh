@@ -1,8 +1,8 @@
 # Ranked NH data policy
 
-Updated 13 October 2026.
+Updated 7 December 2026.
 
-Ranked NH uses `https://ranked-nh.vercel.app`, operated by ImBenHayward, for its invited-player queue and match records. The API runs on Render, Vercel forwards requests from the existing address, and records are stored in Supabase Postgres. This service is separate from RuneLite and Jagex.
+Ranked NH uses `https://ranked-nh-api.onrender.com`, operated by ImBenHayward, for its invited-player queue and match records. The API runs directly on Render and records are stored in Supabase Postgres. The website remains on Vercel. This service is separate from RuneLite and Jagex.
 
 ## When requests start
 
