@@ -12,22 +12,18 @@ The queue uses the Arena's default Max/Med items and quantity limits at 126 comb
 
 Install **Ranked NH** from RuneLite's Plugin Hub and open its sidebar.
 
-1. Click **Join Discord** in the sidebar, or join the [Ranked NH Discord](https://discord.gg/3fsrUg6VR).
+1. Click **Join Discord** in the sidebar, or join the [Ranked NH Discord](https://nhleague.com/discord).
 2. Run `/nh register` and enter your RuneScape name in the **name** field. New names register automatically; you do not need moderator approval.
 3. Copy the access key from Discord's private reply and paste it into the plugin's access-key box. Each key belongs to one RuneScape character. Keep it private.
 4. Log into that character, read the match-data notice, tick **Share match observations**, then click **Connect**.
 
 If a name already has an account that is not linked to your Discord, a moderator must help link it. New players can sign up immediately.
 
-### Service URL during the RuneLite update
+### Service URL
 
-The direct-server update is awaiting Plugin Hub approval. **Until that update reaches your RuneLite installation**, open RuneLite's plugin settings, find **Ranked NH**, click its settings cog and set **Service URL** to:
+The official service is `https://api.nhleague.com`. Updated plugins select it automatically, including when a former official Vercel or Render address is saved. Custom operator addresses stay as configured. The Render address remains available for existing plugin installations.
 
-```text
-https://ranked-nh-api.onrender.com
-```
-
-Then reconnect with the same key. Once RuneLite installs the update, the official server is selected automatically, including when the old `https://ranked-nh.vercel.app` address is saved. You will not need to enter a URL. Custom operator addresses stay as configured.
+The website is [nhleague.com](https://nhleague.com). Its [Discord link](https://nhleague.com/discord) redirects to the current invite, so future invite changes do not require another plugin update.
 
 ## Playing a match
 
@@ -64,7 +60,7 @@ Ratings earned during the Beta season reset before Season 1.
 - **The queue is quiet:** both players need to be connected to the same service and searching. Cross-region matching opens after 30 seconds. The allowed rating gap also widens while you wait, so players with different ratings can take longer to match.
 - **The queue button is unavailable:** check that you are on the character registered to your key and have completed the supplies-crate kit check. Any queue cooldown is shown with its reason and end time.
 - **Kit issue:** hover a red outline to see what to remove or change. Missing items are allowed. Substitutions outside the default list and quantities above its limits are not. Both players are checked independently.
-- **A match is under review:** return to the lobby and contact the organiser in the [Ranked NH Discord](https://discord.gg/3fsrUg6VR).
+- **A match is under review:** return to the lobby and contact the organiser in the [Ranked NH Discord](https://nhleague.com/discord).
 - **The service disconnects:** check the Service URL guidance above, then reconnect with the same NH key. Keys expire after 30 days; use `/nh key` in Discord for a replacement. Replacing a key keeps your rank and results and invalidates the old key.
 
 Report plugin bugs through [GitHub issues](https://github.com/ImBenHayward/ranked-nh/issues). Include what you clicked, what happened and any visible error. Do not post access keys, game-login files or unredacted logs.

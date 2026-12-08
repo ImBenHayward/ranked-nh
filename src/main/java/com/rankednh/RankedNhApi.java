@@ -31,10 +31,11 @@ final class RankedNhApi
             throw new IllegalArgumentException("Use HTTPS, or HTTP on localhost for development.");
         }
         String normalized=uri.toString().replaceAll("/+$", "");
-        // Migrate the former official service locally, without a Vercel redirect.
+        // Migrate former official services locally, without an HTTP redirect.
         // Custom operator endpoints and loopback development addresses stay intact.
-        if ("https://ranked-nh.vercel.app".equalsIgnoreCase(normalized))
-            return "https://ranked-nh-api.onrender.com";
+        if ("https://ranked-nh.vercel.app".equalsIgnoreCase(normalized) ||
+            "https://ranked-nh-api.onrender.com".equalsIgnoreCase(normalized))
+            return "https://api.nhleague.com";
         return normalized;
     }
     Models.Status call(String base, String token, String path, Object payload) throws IOException {

@@ -2,7 +2,7 @@
 
 Updated 7 December 2026.
 
-Ranked NH uses `https://ranked-nh-api.onrender.com`, operated by ImBenHayward, for its invited-player queue and match records. The API runs directly on Render and records are stored in Supabase Postgres. The website remains on Vercel. This service is separate from RuneLite and Jagex.
+Ranked NH uses `https://api.nhleague.com`, operated by ImBenHayward, for its invited-player queue and match records. The API runs directly on Render and records are stored in Supabase Postgres. The website remains on Vercel. This service is separate from RuneLite and Jagex.
 
 ## When requests start
 
@@ -36,7 +36,7 @@ The public leaderboard is disabled for the current beta. If enabled later, it ca
 
 The service has a daily cleanup job configured to delete raw reports more than 30 days old when their match is complete or void. These reports contain the submitted kits, hitsplats, timing and observed winner. Expired access-key sessions and expired rate-limit buckets are also removed. Reports for unresolved matches are kept for review. The settled match result, rating history, player records and operator decisions currently have no automatic expiry.
 
-There is no self-service data export or deletion tool yet. Contact ImBenHayward in the [Ranked NH Discord](https://discord.gg/3fsrUg6VR) about your records. Do not post a key or private match evidence in a public channel.
+There is no self-service data export or deletion tool yet. Contact ImBenHayward in the [Ranked NH Discord](https://nhleague.com/discord) about your records. Do not post a key or private match evidence in a public channel.
 
 ## What stays on your computer
 

@@ -10,7 +10,7 @@ import net.runelite.client.config.Notification;
 public interface RankedNhConfig extends Config
 {
     @ConfigItem(keyName = "serviceUrl", name = "Service URL", description = "The official server is selected automatically. Leave this unchanged unless your operator provides another HTTPS address. Changing it disconnects your session.")
-    default String serviceUrl() { return "https://ranked-nh-api.onrender.com"; }
+    default String serviceUrl() { return "https://api.nhleague.com"; }
 
     @ConfigItem(keyName="showMatchReport", name="Show match report", description="Show your series result, rating change and progress after a match.", position=1)
     default boolean showMatchReport() { return true; }

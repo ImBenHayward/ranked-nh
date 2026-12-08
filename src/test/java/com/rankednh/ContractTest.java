@@ -6,10 +6,12 @@ import static org.junit.Assert.*;
 public class ContractTest
 {
     @Test public void officialServiceMigratesWithoutARequestToVercel(){
-        assertEquals("https://ranked-nh-api.onrender.com",new RankedNhConfig(){}.serviceUrl());
-        assertEquals("https://ranked-nh-api.onrender.com",RankedNhApi.validateUrl(" https://ranked-nh.vercel.app/ "));
-        assertEquals("https://ranked-nh-api.onrender.com",RankedNhApi.validateUrl("https://RANKED-NH.vercel.app"));
-        for(String custom:new String[]{"https://operator.example","https://ranked-nh.vercel.app/custom","https://ranked-nh.vercel.app:8443","https://ranked-nh.vercel.app.example","http://localhost:8787"})
+        assertEquals("https://api.nhleague.com",new RankedNhConfig(){}.serviceUrl());
+        assertEquals("https://api.nhleague.com",RankedNhApi.validateUrl(" https://ranked-nh.vercel.app/ "));
+        assertEquals("https://api.nhleague.com",RankedNhApi.validateUrl("https://RANKED-NH.vercel.app"));
+        assertEquals("https://api.nhleague.com",RankedNhApi.validateUrl(" https://RANKED-NH-API.onrender.com/ "));
+        assertEquals("https://api.nhleague.com",RankedNhApi.validateUrl("https://api.nhleague.com/"));
+        for(String custom:new String[]{"https://operator.example","https://ranked-nh.vercel.app/custom","https://ranked-nh.vercel.app:8443","https://ranked-nh.vercel.app.example","https://ranked-nh-api.onrender.com/custom","https://ranked-nh-api.onrender.com:8443","http://localhost:8787"})
             assertEquals(custom,RankedNhApi.validateUrl(custom));
     }
     @Test public void serviceRequiresHttpsExceptLoopback(){

@@ -4,7 +4,7 @@ Ranked NH matches two invited players for default Max/Med NH fights in Emir's Ar
 
 ## Network requests
 
-All service calls use RuneLite's injected OkHttp and Gson instances, outside the game and Swing threads. The default endpoint is `https://ranked-nh-api.onrender.com`. HTTPS is required, with loopback HTTP allowed for development. Requests have bounded timeouts. Changing the endpoint invalidates the previous connection.
+All service calls use RuneLite's injected OkHttp and Gson instances, outside the game and Swing threads. The default endpoint is `https://api.nhleague.com`. HTTPS is required, with loopback HTTP allowed for development. Requests have bounded timeouts. Changing the endpoint invalidates the previous connection.
 
 The sidebar requires an NH key and the **Share match observations** checkbox before connecting. See [PRIVACY.md](PRIVACY.md) for the data fields and retention. The Hub manifest includes an external-service warning covering IP address, character name, loadout and fight observations.
 

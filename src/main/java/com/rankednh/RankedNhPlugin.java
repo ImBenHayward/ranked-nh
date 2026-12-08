@@ -414,9 +414,9 @@ public class RankedNhPlugin extends Plugin implements RankedNhPanel.Actions
         });
     }
     @Override public void leaderboard(){
-        LinkBrowser.browse("https://ranked-nh.vercel.app/#leaderboard");
+        LinkBrowser.browse("https://nhleague.com/#leaderboard");
     }
-    @Override public void joinDiscord(){LinkBrowser.browse("https://discord.gg/3fsrUg6VR");}
+    @Override public void joinDiscord(){LinkBrowser.browse("https://nhleague.com/discord");}
     @Override public void history(){
         final RankedNhPanel target=panel;final Models.Status current=status;
         if(!running || token==null || target==null || current==null)return;
