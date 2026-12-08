@@ -17,6 +17,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JProgressBar;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.plaf.basic.BasicHTML;
 import javax.swing.text.View;
 import net.runelite.client.ui.PluginPanel;
@@ -61,6 +64,9 @@ final class RankedNhPanel extends PluginPanel
     private boolean localServer;
     private final JPasswordField key=new JPasswordField();
     private final JButton discord;
+    private boolean connectionBusy;
+    private final JLabel connectionProblem=label("",11,new Color(231,156,147)),connectionStatus=label("",11,MUTED);
+    private final java.awt.Component summaryGap=Box.createVerticalStrut(24),matchCardGap=Box.createVerticalStrut(16);
     private final JCheckBox consent=new JCheckBox("Share match observations");
     private final JPanel catalogOptions=column();
     private final JCheckBox catalogFilter=new JCheckBox("Allowed & missing only",true){
@@ -100,7 +106,7 @@ final class RankedNhPanel extends PluginPanel
         summary.add(Box.createVerticalStrut(12));progress.setForeground(SUCCESS);progress.setBackground(LINE);progress.setBorderPainted(false);
         progress.setMinimumSize(new Dimension(1,3));progress.setPreferredSize(new Dimension(1,3));
         progress.setAlignmentX(LEFT_ALIGNMENT);progress.setMaximumSize(new Dimension(Integer.MAX_VALUE,3));summary.add(progress);
-        summary.add(Box.createVerticalStrut(6));summary.add(ratingNotice);summary.add(seasonNotice);summary.add(serverNotice);add(summary);gap(24);
+        summary.add(Box.createVerticalStrut(6));summary.add(ratingNotice);summary.add(seasonNotice);summary.add(serverNotice);add(summary);add(summaryGap);
 
         matchCard.setBackground(SURFACE);matchCard.setOpaque(true);
         matchCard.setBorder(BorderFactory.createEmptyBorder(16,12,16,12));
@@ -131,20 +137,53 @@ final class RankedNhPanel extends PluginPanel
         primary=button("Accept match",true,()->handoff(false));secondary=button("Decline",false,()->handoff(true));
         matchActions.add(primary);matchActions.add(secondary);
         setupHop=button("Open world switcher",true,()->actions.setupHop(region.selected()));matchActions.add(setupHop);
-        add(matchCard);gap(16);
+        add(matchCard);add(matchCardGap);
 
-        access.add(label("Connect your character",14,TEXT));access.add(Box.createVerticalStrut(8));
-        JLabel signup=label("",11,MUTED);
-        copy(signup,"1. Join Discord and run:\n/nh register name:YourName\nUse your RuneScape name. New names register instantly.");access.add(signup);
-        access.add(button("Join Discord",false,actions::joinDiscord));access.add(Box.createVerticalStrut(12));
-        access.add(label("2. Paste your private key",12,TEXT));access.add(Box.createVerticalStrut(8));
-        key.setMaximumSize(new Dimension(Integer.MAX_VALUE,34));key.setBackground(SURFACE);key.setForeground(TEXT);key.setCaretColor(TEXT);key.setAlignmentX(LEFT_ALIGNMENT);
-        key.getAccessibleContext().setAccessibleName("NH access key");access.add(key);access.add(Box.createVerticalStrut(8));
-        JLabel connectHelp=label("",11,MUTED);copy(connectHelp,"3. Tick the box, then Connect.");access.add(connectHelp);access.add(Box.createVerticalStrut(4));
-        consent.setOpaque(false);consent.setForeground(MUTED);consent.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,10));consent.setAlignmentX(LEFT_ALIGNMENT);
-        consent.setToolTipText("Only your enrolled duel: participants, result, world, timing and damage. No chat or credentials.");
-        access.add(consent);connect=button("Connect",true,()->{if(consent.isSelected()){actions.connect(key.getPassword());key.setText("");}});
-        connect.setEnabled(false);consent.addActionListener(e->connect.setEnabled(consent.isSelected()));access.add(connect);add(access);
+        JLabel connectionTitle=label("Connect your character",14,TEXT);
+        connectionTitle.setFont(connectionTitle.getFont().deriveFont(Font.BOLD));access.add(connectionTitle);
+        access.add(Box.createVerticalStrut(20));
+        access.add(step("1. Join the Discord"));
+        JButton joinDiscord=button("Join Discord",false,actions::joinDiscord);
+        joinDiscord.setIcon(new ImageIcon(ImageUtil.resizeImage(ImageUtil.loadImageResource(RankedNhPanel.class,"discord.png"),16,16)));
+        joinDiscord.setIconTextGap(8);access.add(joinDiscord);access.add(Box.createVerticalStrut(20));
+
+        access.add(step("2. Get your private key"));access.add(Box.createVerticalStrut(8));
+        access.add(instruction("In Discord, type:"));access.add(Box.createVerticalStrut(8));
+        JTextField command=new JTextField("/nh register");command.setEditable(false);
+        command.setFont(new Font(Font.MONOSPACED,Font.PLAIN,12));command.setBackground(SURFACE);command.setForeground(TEXT);
+        command.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(LINE),BorderFactory.createEmptyBorder(8,8,8,8)));
+        command.setAlignmentX(LEFT_ALIGNMENT);command.setMaximumSize(new Dimension(Integer.MAX_VALUE,34));
+        command.getAccessibleContext().setAccessibleName("Discord registration command");
+        command.setToolTipText("Select and copy this command, then paste it into the NH League Discord.");access.add(command);
+        access.add(Box.createVerticalStrut(8));
+        access.add(instruction("Enter your RuneScape name in the name field. Discord replies with a key only you can see."));
+        access.add(Box.createVerticalStrut(20));
+
+        JLabel keyLabel=step("3. Paste your private key");keyLabel.setLabelFor(key);access.add(keyLabel);access.add(Box.createVerticalStrut(8));
+        key.setPreferredSize(new Dimension(1,34));key.setMaximumSize(new Dimension(Integer.MAX_VALUE,34));
+        key.setBackground(SURFACE);key.setForeground(TEXT);key.setCaretColor(TEXT);key.setAlignmentX(LEFT_ALIGNMENT);
+        key.getAccessibleContext().setAccessibleName("Private NH key");access.add(key);access.add(Box.createVerticalStrut(8));
+        access.add(instruction("Log into that character in RuneLite."));access.add(Box.createVerticalStrut(20));
+
+        access.add(step("4. Agree and connect"));access.add(Box.createVerticalStrut(8));
+        consent.setOpaque(false);consent.setForeground(TEXT);consent.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));consent.setAlignmentX(LEFT_ALIGNMENT);
+        consent.setBorder(BorderFactory.createEmptyBorder());consent.setIconTextGap(6);
+        consent.setToolTipText("Shares your character, Arena kit, results, timing and damage with NH League. No chat or game passwords.");
+        access.add(consent);access.add(Box.createVerticalStrut(8));
+        access.add(instruction("Shares your character, Arena kit and fight data with NH League. No chat or game passwords."));
+        connect=button("Connect",true,()->{
+            if(!connectReady())return;
+            char[] submitted=key.getPassword();key.setText("");connectionBusy=true;updateConnectState();
+            try{actions.connect(submitted);}finally{java.util.Arrays.fill(submitted,'\0');}
+        });
+        consent.addActionListener(e->updateConnectState());
+        key.getDocument().addDocumentListener(new DocumentListener(){
+            public void insertUpdate(DocumentEvent e){updateConnectState();}
+            public void removeUpdate(DocumentEvent e){updateConnectState();}
+            public void changedUpdate(DocumentEvent e){updateConnectState();}
+        });
+        key.addActionListener(e->connect.doClick());
+        access.add(connect);access.add(Box.createVerticalStrut(8));access.add(connectionStatus);access.add(connectionProblem);add(access);
 
         matchBody.add(matchControlsGap);
         regionChoice.add(center(label("Preferred region",12,TEXT)));regionChoice.add(Box.createVerticalStrut(8));
@@ -175,6 +214,20 @@ final class RankedNhPanel extends PluginPanel
         redoKit.setToolTipText("Replay the supplies-crate check for this character. Rating and match history stay unchanged.");
         utilities.add(redoKit);add(Box.createVerticalGlue());
         render(null,"",false,false,"",null);
+    }
+    private static JLabel step(String text){JLabel label=label(text,12,TEXT);label.setFont(label.getFont().deriveFont(Font.BOLD));return label;}
+    private static JLabel instruction(String text){JLabel label=label("",11,MUTED);copy(label,text);return label;}
+    private boolean hasKey(){
+        char[] value=key.getPassword();
+        try{for(char c:value)if(!Character.isWhitespace(c))return true;return false;}
+        finally{java.util.Arrays.fill(value,'\0');}
+    }
+    private boolean connectReady(){return !connectionBusy && consent.isSelected() && hasKey();}
+    private void updateConnectState(){
+        connect.setEnabled(connectReady());connect.setText(connectionBusy?"Connecting…":"Connect");
+        key.setEnabled(!connectionBusy);consent.setEnabled(!connectionBusy);
+        connect.setToolTipText(connectionBusy?"Checking your character…":!hasKey()?"Paste your private key from Discord.":
+            !consent.isSelected()?"Read the sharing notice and tick Share match observations to connect.":null);
     }
     private void handoff(boolean other){MatchupView view=displayedHandoff;if(view!=null)actions.handoffAction(view.key,other?view.secondaryAction:view.action);}
     private void forfeitText(){forfeit.setText(confirmForfeit?"Confirm forfeit":"Forfeit match");}
@@ -262,7 +315,7 @@ final class RankedNhPanel extends PluginPanel
     void render(Models.Status s,String problem,boolean busy,boolean accountMatches,String recording,MatchupView handoff,long serverNow){
         setupDetails.setVisible(false);catalogFilter.setVisible(false);catalogNotice.setVisible(false);endTest.setVisible(false);endTest.setEnabled(!busy && accountMatches);
         saveKit.setVisible(false);kitSaved.setVisible(false);requestStatus.setVisible(false);detail.setForeground(TEXT);
-        connect.setEnabled(!busy && consent.isSelected());
+        connectionBusy=busy;updateConnectState();
         displayedHandoff=handoff;boolean preview=handoff!=null && handoff.preview,connected=s!=null;
         travelCard=false;queueActive=connected && !preview && s.queued;
         boolean idle=connected && !preview && !s.queued && (s.match==null || !s.match.isOpen()) && !kitRequired && s.cooldownUntil==null;
@@ -277,7 +330,7 @@ final class RankedNhPanel extends PluginPanel
         boolean canPreview=s==null || !s.queued && (s.match==null || !s.match.isOpen());
         previewToggle.setEnabled(canPreview);previewToggle.setToolTipText(canPreview?"Sample animations; your rating stays unchanged.":"Available between matches. Finish or leave your match first.");
         if(!canPreview)rankPreviews.setVisible(false);
-        utilities.setVisible(canPreview && !preview);
+        utilities.setVisible(connected && canPreview && !preview);
         redoKit.setVisible(connected && !preview && accountMatches && canPreview && !kitRequired && !"demo".equals(s.mode));
         redoKit.setEnabled(!busy);
         mode.setText(preview?"Preview":localServer?"Local test":!connected?"Offline":"demo".equals(s.mode)?"Demo":s.season!=null && s.season.beta?"Beta season":"Pilot");
@@ -288,6 +341,10 @@ final class RankedNhPanel extends PluginPanel
                 "Daily limit for this opponent. This match is unrated.":"Unrated match. Placement progress stays unchanged."):"";
         renderRatingAvailability(connected && !preview?s.rated:null);
         access.setVisible(!connected && !preview);
+        summary.setVisible(connected || preview);summaryGap.setVisible(connected || preview);
+        matchCard.setVisible(connected || preview);matchCardGap.setVisible(connected || preview);
+        copy(connectionProblem,!connected && !preview?problem:"");
+        copy(connectionStatus,"");
         discord.setVisible(connected);
         boolean choosingRegion=connected && !preview && !s.queued && (s.match==null || !s.match.isOpen());
         regionChoice.setVisible(choosingRegion);queue.setVisible(choosingRegion);leave.setVisible(connected && !preview && s.queued);
@@ -308,7 +365,7 @@ final class RankedNhPanel extends PluginPanel
         }
         if(preview){renderHandoff(handoff);copy(hint,"Sample match");finish();return;}
         copy(error,problem);
-        if(!connected){copy(detail,"Connect to find a 126 NH opponent.");copy(hint,"Best of three · Max gear");finish();return;}
+        if(!connected){finish();return;}
         region.update(s.regions,!busy);
         setupHop.setEnabled(!busy && accountMatches && !setupHopBusy && region.selected()!=null);
         Models.Match m=s.match;
@@ -452,7 +509,7 @@ final class RankedNhPanel extends PluginPanel
         score.setText("<html><span style='color:"+yours+"'>"+values[0]+"</span><span style='color:#9fa7a4'> – </span><span style='color:"+theirs+"'>"+values[1]+"</span></html>");
         score.setToolTipText("You "+values[0]+" · Opponent "+values[1]);score.getAccessibleContext().setAccessibleName(score.getToolTipText());score.setVisible(true);
     }
-    void renderRequest(String message){copy(requestStatus,message);finish();}
+    void renderRequest(String message){copy(access.isVisible()?connectionStatus:requestStatus,message);finish();}
     private void showMatchDetails(){travelCard=false;queueIntro.setVisible(false);search.setVisible(false);match.setVisible(true);}
     void dispose(){search.dispose();}
     private void finish(){
