@@ -21,7 +21,7 @@ final class MatchReportView
         if(!reportable(s))return null;
         MatchReportView v=new MatchReportView();Models.Match m=s.match;Models.Player p=s.player;
         Models.Rank rank=m.rankAfter!=null?m.rankAfter:p.rank;
-        v.heading="demo".equals(s.mode)?"Local demo · Match report":s.season!=null && s.season.beta?"Beta season · Match report":"Ranked NH · Match report";
+        v.heading="demo".equals(s.mode)?"Local demo · Match report":s.season!=null && s.season.beta?"Beta season · Match report":"NH League · Match report";
         v.decided="complete".equals(m.state);v.won=v.decided && p.id.equals(m.winner);
         v.title=v.decided?(v.won?"Victory":"Defeat"):("review".equals(m.state)?"Result pending":"Match voided");
         v.opponent="vs "+m.opponent.rsn+" · Best of three";

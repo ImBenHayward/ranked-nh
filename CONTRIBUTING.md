@@ -1,4 +1,4 @@
-# Contributing to Ranked NH
+# Contributing to NH League
 
 Report bugs and suggest changes through [GitHub issues](https://github.com/ImBenHayward/ranked-nh/issues). Include the steps to reproduce a problem and any visible error. Do not include access keys, game-login files or unredacted logs.
 

@@ -1,14 +1,14 @@
-# Ranked NH data policy
+# NH League data policy
 
 Updated 7 December 2026.
 
-Ranked NH uses `https://api.nhleague.com`, operated by ImBenHayward, for its invited-player queue and match records. The API runs directly on Render and records are stored in Supabase Postgres. The website remains on Vercel. This service is separate from RuneLite and Jagex.
+NH League uses `https://api.nhleague.com`, operated by ImBenHayward, for its invited-player queue and match records. The API runs directly on Render and records are stored in Supabase Postgres. The website remains on Vercel. This service is separate from RuneLite and Jagex.
 
 ## When requests start
 
-The plugin makes no Ranked NH service requests until you tick **Share match observations** and click **Connect**. Connecting sends the NH access key to the configured service to identify the enrolled character. The same key authenticates later requests.
+The plugin makes no NH League service requests until you tick **Share match observations** and click **Connect**. Connecting sends the NH access key to the configured service to identify the enrolled character. The same key authenticates later requests.
 
-Once connected, the plugin polls for status. Queue actions require the enrolled RuneScape character to be logged in. The checkbox is part of the connection screen and is hidden after connecting. To stop Ranked NH requests, disable the plugin or close RuneLite. Changing the service address also disconnects it.
+Once connected, the plugin polls for status. Queue actions require the enrolled RuneScape character to be logged in. The checkbox is part of the connection screen and is hidden after connecting. To stop NH League requests, disable the plugin or close RuneLite. Changing the service address also disconnects it.
 
 ## What the service receives
 
@@ -24,7 +24,7 @@ Once connected, the plugin polls for status. Queue actions require the enrolled 
 
 The service sends connected players a list of active enrolled names. The plugin checks that list locally before requesting another player's rank. Names absent from the list are not sent for lookup. The matched opponent and local player's ranks are already included in match status.
 
-Ranked NH does not upload chat, friends lists, general world scans, unrelated players' equipment, Jagex passwords or game-login files. Game observations are scoped to the assigned duel. The HTTP connection exposes the player's IP address to the hosting provider. The application does not explicitly store raw IP addresses in match records; shared request limiting uses a hash. Hosting infrastructure may keep request logs.
+NH League does not upload chat, friends lists, general world scans, unrelated players' equipment, Jagex passwords or game-login files. Game observations are scoped to the assigned duel. The HTTP connection exposes the player's IP address to the hosting provider. The application does not explicitly store raw IP addresses in match records; shared request limiting uses a hash. Hosting infrastructure may keep request logs.
 
 ## Who can see records
 
@@ -36,7 +36,7 @@ The public leaderboard is disabled for the current beta. If enabled later, it ca
 
 The service has a daily cleanup job configured to delete raw reports more than 30 days old when their match is complete or void. These reports contain the submitted kits, hitsplats, timing and observed winner. Expired access-key sessions and expired rate-limit buckets are also removed. Reports for unresolved matches are kept for review. The settled match result, rating history, player records and operator decisions currently have no automatic expiry.
 
-There is no self-service data export or deletion tool yet. Contact ImBenHayward in the [Ranked NH Discord](https://nhleague.com/discord) about your records. Do not post a key or private match evidence in a public channel.
+There is no self-service data export or deletion tool yet. Contact ImBenHayward in the [NH League Discord](https://nhleague.com/discord) about your records. Do not post a key or private match evidence in a public channel.
 
 ## What stays on your computer
 

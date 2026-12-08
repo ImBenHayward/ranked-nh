@@ -36,7 +36,7 @@ import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.util.LinkBrowser;
 
-@PluginDescriptor(name="Ranked NH", description="Max-main NH matchmaking and best-of-three series", tags={"pvp","nh","ranked","arena"})
+@PluginDescriptor(name="NH League", description="Max-main NH matchmaking and best-of-three series", tags={"pvp","nh","league","ranked","arena"})
 public class RankedNhPlugin extends Plugin implements RankedNhPanel.Actions
 {
     @Inject private Client client;
@@ -103,7 +103,7 @@ public class RankedNhPlugin extends Plugin implements RankedNhPanel.Actions
         SwingUtilities.invokeLater(()->{
             if(!running)return;
             panel=new RankedNhPanel(this,config.preferredRegion());
-            navigation=NavigationButton.builder().tooltip("Ranked NH").icon(net.runelite.client.util.ImageUtil.resizeImage(BadgeImages.image("zenyte_i"),16,16)).priority(6).panel(panel).build();
+            navigation=NavigationButton.builder().tooltip("NH League").icon(net.runelite.client.util.ImageUtil.resizeImage(BadgeImages.image("zenyte_i"),16,16)).priority(6).panel(panel).build();
             toolbar.addNavigation(navigation);
         });
         overlays.add(opponentOverlay);overlays.add(opponentMinimapOverlay);overlays.add(setupWarningOverlay);overlays.add(suppliesOverlay);previewStage=0;matchAlert.reset();autoReady.reset();
@@ -211,7 +211,7 @@ public class RankedNhPlugin extends Plugin implements RankedNhPanel.Actions
             }
         }
         if(matchAlert.take(status,accountMatches,serverNow())){
-            notifier.notify(config.matchFoundNotification(),"Ranked NH: match found vs "+status.match.opponent.rsn+" · "+MatchFoundAlert.region(status.match.region)+". Accept in RuneLite.");
+            notifier.notify(config.matchFoundNotification(),"NH League: match found vs "+status.match.opponent.rsn+" · "+MatchFoundAlert.region(status.match.region)+". Accept in RuneLite.");
             if(config.matchFoundPing())client.playSoundEffect(SoundEffectID.GE_ADD_OFFER_DINGALING,80);
             openPanel();
         }

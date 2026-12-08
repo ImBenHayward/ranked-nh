@@ -1,6 +1,6 @@
 # Notes for Plugin Hub review
 
-Ranked NH matches two invited players for default Max/Med NH fights in Emir's Arena. The plugin observes those fights and submits reports to an external service. The service runs the queue, compares paired reports and records best-of-three results. The invitation-only Beta season awards ratings and placement progress. Those ratings reset before public Season 1.
+NH League matches two invited players for default Max/Med NH fights in Emir's Arena. The plugin observes those fights and submits reports to an external service. The service runs the queue, compares paired reports and records best-of-three results. The invitation-only Beta season awards ratings and placement progress. Those ratings reset before public Season 1.
 
 ## Network requests
 

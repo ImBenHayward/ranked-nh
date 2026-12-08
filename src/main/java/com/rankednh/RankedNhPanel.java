@@ -97,7 +97,7 @@ final class RankedNhPanel extends PluginPanel
         this.actions=actions;region=new RegionPicker(preferredRegion);
         setLayout(new BoxLayout(this,BoxLayout.Y_AXIS));setBackground(BG);setBorder(BorderFactory.createEmptyBorder(16,12,16,12));
         JPanel heading=new JPanel(new BorderLayout());heading.setOpaque(false);heading.setAlignmentX(LEFT_ALIGNMENT);
-        heading.add(label("Ranked NH",14,TEXT),BorderLayout.WEST);heading.add(mode,BorderLayout.EAST);
+        heading.add(label("NH League",14,TEXT),BorderLayout.WEST);heading.add(mode,BorderLayout.EAST);
         heading.setMaximumSize(new Dimension(Integer.MAX_VALUE,24));add(heading);gap(16);
         JPanel rankRow=new JPanel(new BorderLayout(8,0));rankRow.setOpaque(false);rankRow.setAlignmentX(LEFT_ALIGNMENT);
         badge.setIcon(badge("unranked"));rankRow.add(badge,BorderLayout.WEST);
@@ -204,7 +204,7 @@ final class RankedNhPanel extends PluginPanel
         historyPanel=new MatchHistoryPanel(this::historyClosed,actions::history);utilities.add(historyPanel);
         discord=button("Join Discord",false,actions::joinDiscord);
         discord.setIcon(new ImageIcon(ImageUtil.resizeImage(ImageUtil.loadImageResource(RankedNhPanel.class,"discord.png"),16,16)));
-        discord.setIconTextGap(8);discord.setToolTipText("Open the Ranked NH Discord in your browser");utilities.add(discord);
+        discord.setIconTextGap(8);discord.setToolTipText("Open the NH League Discord in your browser");utilities.add(discord);
         previewToggle=button("Preview ranks",false,()->{rankPreviews.setVisible(!rankPreviews.isVisible());finish();});utilities.add(previewToggle);
         previewChoice.setMaximumSize(new Dimension(Integer.MAX_VALUE,32));previewChoice.setAlignmentX(LEFT_ALIGNMENT);
         previewChoice.getAccessibleContext().setAccessibleName("Rank preview scenario");rankPreviews.add(previewChoice);

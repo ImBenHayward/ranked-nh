@@ -88,7 +88,7 @@ final class MatchReportRenderer
     private static void promotion(Graphics2D g,MatchReportView view,MatchReportAnimation.Frame frame,int hovered,int focused,int pressed,java.awt.image.BufferedImage spinImage){
         Color gain=WIN;
         g.setColor(BG);g.fillRect(0,0,WIDTH,HEIGHT);g.setColor(LINE);g.drawRect(0,0,WIDTH-1,HEIGHT-1);
-        text(g,view.preview?"Preview · Rank promotion":"Ranked NH · Rank promotion",24,26,10,MUTED,false);
+        text(g,view.preview?"Preview · Rank promotion":"NH League · Rank promotion",24,26,10,MUTED,false);
         fitted(g,(view.won?"Victory":"Series complete")+" · "+view.score,24,48,128,12,TEXT,true);
         control(g,MatchReportLayout.CLOSE,1,hovered,focused,pressed,false);
         g.setColor(TEXT);g.setStroke(new BasicStroke(2));g.drawLine(410,20,418,28);g.drawLine(418,20,410,28);

@@ -1,18 +1,18 @@
-# Ranked NH
+# NH League
 
 Find an NH opponent in Emir's Arena, play a best-of-three match and track your results in RuneLite.
 
 The queue uses the Arena's default Max/Med items and quantity limits at 126 combat. Any item can be left out. Choose EU or US before searching. After 30 seconds, the queue can match you with someone from the other region.
 
-![The Ranked NH sidebar showing match acceptance, manual world selection and arrival checks. The players and results are sample data.](docs/sidebar.png)
+![The NH League sidebar showing match acceptance, manual world selection and arrival checks. The players and results are sample data.](docs/sidebar.png)
 
 *Matchmaking in the sidebar, shown with sample players.*
 
 ## Getting started
 
-Install **Ranked NH** from RuneLite's Plugin Hub and open its sidebar.
+Install **NH League** from RuneLite's Plugin Hub and open its sidebar.
 
-1. Click **Join Discord** in the sidebar, or join the [Ranked NH Discord](https://nhleague.com/discord).
+1. Click **Join Discord** in the sidebar, or join the [NH League Discord](https://nhleague.com/discord).
 2. Run `/nh register` and enter your RuneScape name in the **name** field. New names register automatically; you do not need moderator approval.
 3. Copy the access key from Discord's private reply and paste it into the plugin's access-key box. Each key belongs to one RuneScape character. Keep it private.
 4. Log into that character, read the match-data notice, tick **Share match observations**, then click **Connect**.
@@ -35,7 +35,7 @@ The website is [nhleague.com](https://nhleague.com). Its [Discord link](https://
 
 First-time setup marks the supplies crate with an outline and a ground arrow. Use **Redo kit setup** while idle to repeat that check for your character without resetting ratings or history.
 
-The plugin does not challenge players, change your loadout, click confirmation buttons or perform combat actions. **Copy Load-out** copies the opponent's current kit, so it is only useful when that kit is correct. Ranked NH does not provide a reset-to-default button.
+The plugin does not challenge players, change your loadout, click confirmation buttons or perform combat actions. **Copy Load-out** copies the opponent's current kit, so it is only useful when that kit is correct. NH League does not provide a reset-to-default button.
 
 ## Results and ranks
 
@@ -60,7 +60,7 @@ Ratings earned during the Beta season reset before Season 1.
 - **The queue is quiet:** both players need to be connected to the same service and searching. Cross-region matching opens after 30 seconds. The allowed rating gap also widens while you wait, so players with different ratings can take longer to match.
 - **The queue button is unavailable:** check that you are on the character registered to your key and have completed the supplies-crate kit check. Any queue cooldown is shown with its reason and end time.
 - **Kit issue:** hover a red outline to see what to remove or change. Missing items are allowed. Substitutions outside the default list and quantities above its limits are not. Both players are checked independently.
-- **A match is under review:** return to the lobby and contact the organiser in the [Ranked NH Discord](https://nhleague.com/discord).
+- **A match is under review:** return to the lobby and contact the organiser in the [NH League Discord](https://nhleague.com/discord).
 - **The service disconnects:** check the Service URL guidance above, then reconnect with the same NH key. Keys expire after 30 days; use `/nh key` in Discord for a replacement. Replacing a key keeps your rank and results and invalidates the old key.
 
 Report plugin bugs through [GitHub issues](https://github.com/ImBenHayward/ranked-nh/issues). Include what you clicked, what happened and any visible error. Do not post access keys, game-login files or unredacted logs.
