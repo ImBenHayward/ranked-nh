@@ -168,9 +168,9 @@ final class RankedNhPanel extends PluginPanel
         access.add(step("4. Agree and connect"));access.add(Box.createVerticalStrut(8));
         consent.setOpaque(false);consent.setForeground(TEXT);consent.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,11));consent.setAlignmentX(LEFT_ALIGNMENT);
         consent.setBorder(BorderFactory.createEmptyBorder());consent.setIconTextGap(6);
-        consent.setToolTipText("Shares your character, Arena kit, results, timing and damage with NH League. No chat or game passwords.");
+        consent.setToolTipText("Shares your character, Arena kit, results, timing and damage with NH League.");
         access.add(consent);access.add(Box.createVerticalStrut(8));
-        access.add(instruction("Shares your character, Arena kit and fight data with NH League. No chat or game passwords."));
+        access.add(instruction("Shares your character, Arena kit and fight data with NH League."));
         connect=button("Connect",true,()->{
             if(!connectReady())return;
             char[] submitted=key.getPassword();key.setText("");connectionBusy=true;updateConnectState();
